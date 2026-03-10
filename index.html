@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alper Doğum Günü</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+background:linear-gradient(45deg,#ff6a00,#ff00c8);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+button{
+padding:15px 25px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+input{
+padding:10px;
+font-size:18px;
+border-radius:10px;
+border:none;
+}
+
+.hidden{
+display:none;
+}
+
+#cake{
+font-size:120px;
+cursor:pointer;
+}
+
+img{
+width:250px;
+border-radius:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7dcd1c2d33.mp3">
+</audio>
+
+<div id="q1">
+<h2>Alperin doğum tarihi</h2>
+<input id="a1">
+<br><br>
+<button onclick="q2()">Devam</button>
+</div>
+
+<div id="q2" class="hidden">
+<h2>Rte mi Alper mi?</h2>
+<button onclick="wrong()">Alper</button>
+<button onclick="q3()">Rte</button>
+</div>
+
+<div id="q3" class="hidden">
+<h2>Alperin göz rengi nedir</h2>
+<button onclick="wrong()">Sarı</button>
+<button onclick="q4()">Yeşil</button>
+<button onclick="wrong()">Mavi</button>
+</div>
+
+<div id="q4" class="hidden">
+<h2>Rtenin doğum tarihi nedir</h2>
+<input>
+<br><br>
+<button onclick="cake()">Devam</button>
+</div>
+
+<div id="cakeDiv" class="hidden">
+<h2>Alpere dahada yaklaşıyorsun 🎉</h2>
+<div id="cake" onclick="clickCake()">🎂</div>
+<p>Pastaya 6 kere tıkla</p>
+</div>
+
+<div id="photo" class="hidden">
+<img src="photo.png">
+</div>
+
+<script>
+
+let clicks=0;
+
+function q2(){
+document.getElementById("q1").style.display="none";
+document.getElementById("q2").style.display="block";
+}
+
+function q3(){
+alert("Alpere dahada yaklaşıyorsun");
+document.getElementById("q2").style.display="none";
+document.getElementById("q3").style.display="block";
+}
+
+function q4(){
+alert("Alpere dahada yaklaşıyorsun");
+document.getElementById("q3").style.display="none";
+document.getElementById("q4").style.display="block";
+}
+
+function cake(){
+document.getElementById("q4").style.display="none";
+document.getElementById("cakeDiv").style.display="block";
+}
+
+function wrong(){
+alert("Yanlış cevap");
+}
+
+function clickCake(){
+clicks++;
+
+if(clicks==6){
+document.getElementById("cakeDiv").style.display="none";
+document.getElementById("photo").style.display="block";
+}
+}
+
+</script>
+
+</body>
+</html>
